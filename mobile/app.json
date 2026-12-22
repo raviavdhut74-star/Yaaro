@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "यारो",
+    "slug": "yaaro",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "automatic",
+    "scheme": "yaaro",
+    "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#f4f1ff" },
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "app.yaaro.mobile",
+      "infoPlist": {
+        "NSCameraUsageDescription": "यारो फोटो, व्हिडिओ आणि व्हिडिओ कॉलसाठी कॅमेरा वापरतो / Yaaro uses the camera for photos, videos and video calls",
+        "NSMicrophoneUsageDescription": "यारो व्हॉइस संदेश आणि कॉलसाठी माईक वापरतो / Yaaro uses the microphone for voice messages and calls",
+        "NSPhotoLibraryUsageDescription": "यारो पोस्ट आणि स्टोरीसाठी फोटो निवडतो / Yaaro picks photos for posts and stories"
+      }
+    },
+    "android": {
+      "package": "app.yaaro.mobile",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#6f5bff" },
+      "permissions": ["CAMERA", "RECORD_AUDIO", "MODIFY_AUDIO_SETTINGS", "ACCESS_NETWORK_STATE", "INTERNET"],
+      "usesCleartextTraffic": true
+    },
+    "plugins": [
+      "expo-secure-store",
+      "expo-localization",
+      ["expo-image-picker", { "photosPermission": "यारो पोस्ट आणि स्टोरीसाठी फोटो निवडतो" }],
+      ["expo-av", { "microphonePermission": "यारो व्हॉइस संदेशांसाठी माईक वापरतो" }],
+      "@config-plugins/react-native-webrtc"
+    ],
+    "extra": {}
+  }
+}

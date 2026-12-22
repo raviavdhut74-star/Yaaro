@@ -1,0 +1,67 @@
+# Starts MySQL + MongoDB + the Yaaro API + the website:
+#   echo "JWT_SECRET=$(openssl rand -hex 32)" > .env && docker compose up --build
+# API: http://localhost:4000   Website: http://localhost:8080
+# For a real server put both behind HTTPS (Caddy / nginx / Cloudflare) and set PUBLIC_URL, APP_URL and CORS_ORIGIN in .env
+services:
+  mysql:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: yaaro
+      MYSQL_USER: yaaro
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-yaaro_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_pass}
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes: [mysql_data:/var/lib/mysql]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -p$$MYSQL_ROOT_PASSWORD"]
+      interval: 5s
+      retries: 20
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    volumes: [mongo_data:/data/db]
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      mysql: { condition: service_healthy }
+      mongo: { condition: service_started }
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in a .env file next to docker-compose.yml}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:8080,http://localhost:5173}
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:4000}
+      APP_URL: ${APP_URL:-http://localhost:8080}
+      ADMIN_USERNAMES: ${ADMIN_USERNAMES:-}
+      MYSQL_HOST: mysql
+      MYSQL_USER: yaaro
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-yaaro_pass}
+      MYSQL_DATABASE: yaaro
+      MYSQL_ALLOW_PUBLIC_KEY: "true"
+      MONGO_URL: mongodb://mongo:27017
+      UPLOAD_DIR: /data/uploads
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASS: ${SMTP_PASS:-}
+      MAIL_FROM: ${MAIL_FROM:-Yaaro <no-reply@yaaro.app>}
+      TURN_URL: ${TURN_URL:-}
+      TURN_USER: ${TURN_USER:-}
+      TURN_PASS: ${TURN_PASS:-}
+    ports: ["4000:4000"]
+    volumes: [uploads:/data/uploads]
+  web:
+    build:
+      context: .
+      dockerfile: web/Dockerfile
+      args:
+        VITE_API_URL: ${PUBLIC_URL:-http://localhost:4000}
+    restart: unless-stopped
+    depends_on: [api]
+    ports: ["8080:80"]
+volumes:
+  mysql_data:
+  mongo_data:
+  uploads:

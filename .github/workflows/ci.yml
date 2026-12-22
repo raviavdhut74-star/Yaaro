@@ -1,0 +1,48 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env: { MYSQL_ROOT_PASSWORD: root_pass }
+        ports: ["3306:3306"]
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot_pass" --health-interval=5s --health-timeout=5s --health-retries=20
+      mongo:
+        image: mongo:7
+        ports: ["27017:27017"]
+    defaults: { run: { working-directory: backend } }
+    env:
+      MYSQL_HOST: 127.0.0.1
+      MYSQL_USER: root
+      MYSQL_PASSWORD: root_pass
+      MYSQL_ALLOW_PUBLIC_KEY: "true"
+      MONGO_URL: mongodb://127.0.0.1:27017
+      JWT_SECRET: ci-secret-ci-secret-ci-secret-1234
+      ADMIN_USERNAMES: yaaroadmin
+      PUBLIC_URL: http://localhost:4000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: backend/package-lock.json }
+      - run: npm ci
+      - name: Start API and run the end-to-end smoke test (real MySQL + MongoDB)
+        run: |
+          node src/index.js > api.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf localhost:4000/api/health && break; sleep 1; done
+          npm run test:smoke || (cat api.log; exit 1)
+
+  web:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: web } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: npm ci
+      - run: npm run build

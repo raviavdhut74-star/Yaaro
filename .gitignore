@@ -1,0 +1,11 @@
+node_modules/
+.env
+.env.local
+uploads/
+dist/
+.expo/
+*.log
+.DS_Store
+state.json
+android/
+ios/
