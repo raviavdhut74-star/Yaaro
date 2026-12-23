@@ -6,8 +6,13 @@ import { config } from '../config.js';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 
-export const pool = mysql.createPool({
+const mysqlConfig = {
   ...config.mysql,
+  ...(config.mysql.ssl ? { ssl: { rejectUnauthorized: false } } : {}),
+};
+
+export const pool = mysql.createPool({
+  ...mysqlConfig,
   waitForConnections: true,
   connectionLimit: 10,
   charset: 'utf8mb4',
@@ -29,9 +34,13 @@ export async function one(sql, params = []) {
 
 /** Create the database (if missing) and all tables. */
 export async function initMysql() {
-  const { database, ...rest } = config.mysql;
+  const { database, ...rest } = mysqlConfig;
   const boot = await mysql.createConnection({ ...rest, multipleStatements: false });
-  await boot.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+  try {
+    await boot.query(`CREATE DATABASE IF NOT EXISTS \`${database}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+  } catch (e) {
+    // Managed databases like Aiven already have defaultdb created and restrict CREATE DATABASE
+  }
   await boot.end();
 
   const sql = fs.readFileSync(path.join(here, 'schema.sql'), 'utf8');
