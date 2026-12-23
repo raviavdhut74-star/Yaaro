@@ -333,3 +333,7 @@ body.royal .pCard .pTop { display: contents; }
 body.royal .pCard .avatar.ring { align-self: center; margin: 16px 0 10px; }
 body.royal .pCard .pStats { order: 1; width: auto; margin: 0 12px 12px; }
 body.royal .pCard .pBtns { order: 2; }
+/* profile फोटो: कमी कापलेला षटकोन, चेहरा वर */
+body.royal .pCard { --hex: polygon(50% 0, 100% 13%, 100% 87%, 50% 100%, 0 87%, 0 13%); }
+body.royal .pCard .avatar.ring { width: 140px !important; height: 162px !important; cursor: pointer; }
+body.royal .pCard .avatar img { object-position: center top; }

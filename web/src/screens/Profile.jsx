@@ -110,7 +110,7 @@ export default function Profile({ userId }) {
       <div className="scroll">
         <div className="pCard">
         <div className="pTop">
-          <Avatar user={u} size={86} ring />
+          <Avatar user={u} size={86} ring onClick={u.photo ? () => nav.openViewer({ items: [{ url: u.photo, kind: 'image', title: u.name }] }) : undefined} />
           <div className="pStats">
             <div><b>{data.counts.posts}</b>{t('statPosts')}</div>
             <div onClick={() => data.canSee && nav.openHub({ mode: 'followers', id })}><b>{data.counts.followers}</b>{t('statFollowers')}</div>
