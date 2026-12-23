@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useApp } from '../store.jsx';
 import { useNav } from '../nav.jsx';
 import Icon from './Icon.jsx';
@@ -11,14 +11,16 @@ export default function PostCard({ post: initial, onDeleted }) {
   const nav = useNav();
   const [p, setP] = useState(initial);
   const [report, reportNode] = useReport();
+  useEffect(() => { setP(initial); }, [initial]); // refresh नंतर नवीन likes/comments
   const openMention = useOpenMention();
   const [edit, setEdit] = useState(null); // null = not editing, string = caption being edited
   const mine = p.uid === me.id;
 
   const like = async () => {
+    const prev = p;
     setP((x) => ({ ...x, liked: !x.liked, likes: x.likes + (x.liked ? -1 : 1) })); // optimistic
     try { const r = await api.likePost(p.id); setP((x) => ({ ...x, liked: r.liked, likes: r.likes })); }
-    catch (e) { setP(initial); toast(errText(e)); }
+    catch (e) { setP(prev); toast(errText(e)); }
   };
   const save = async () => {
     try { const r = await api.savePost(p.id); setP((x) => ({ ...x, saved: r.saved })); toast(r.saved ? t('savedToast') : t('removedSaved')); }

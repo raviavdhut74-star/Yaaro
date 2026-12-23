@@ -246,3 +246,17 @@ a { color: var(--accent); }
 .tick.read { opacity: 1; color: var(--c2); }
 .viewTitle { color: #fff; font-weight: 600; font-size: 14px; text-align: center; }
 .profForm { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px; }
+
+/* Royal Gold theme (brand prototype) */
+body.royal.dark { --bg: #05080f; --card: #0a0f1c; --in: #0d1426; --line: rgba(245,184,46,.28); --text: #f8fafc; --muted: #94a3b8; --chip: rgba(0,240,255,.1); --menu: #0a0f1c; --glass: rgba(5,8,15,.9); }
+body.royal { --out: linear-gradient(135deg, #fef08a, #f5b82e 50%, #d97706); }
+body.royal .nBtn, body.royal .pBtns .primary, body.royal .langChips button.on, body.royal #nav button.on i { color: #05080f; }
+body.royal .loginWrap { background: radial-gradient(circle at 50% 30%, rgba(0,240,255,.1), transparent 65%); }
+body.royal .loginCard { padding: 28px 22px; background: var(--card); border: 1px solid var(--line);
+  clip-path: polygon(18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px), 0 18px); }
+body.royal .loginTitle, body.royal .logoT { font-family: "Cinzel", "Noto Sans Devanagari", serif; }
+.loginWrap { height: 100dvh; }
+.loginCard { margin: auto; }
+.loginLogo { object-fit: contain; }
+body.royal .loginLogo { width: 112px; height: 102px; box-shadow: none; border-radius: 0; }
+body.royal .loginCard input:focus { border-color: #00f0ff; box-shadow: 0 0 14px rgba(0,240,255,.25); }

@@ -10,11 +10,13 @@ function Reel({ reel: initial, muted, onToggleMute, onDeleted, registerRef }) {
   const nav = useNav();
   const [r, setR] = useState(initial);
   const [report, reportNode] = useReport();
+  useEffect(() => { setR(initial); }, [initial]); // refresh नंतर नवीन likes/comments
   const vref = useRef(null);
 
   const like = async () => {
+    const prev = r;
     setR((x) => ({ ...x, liked: !x.liked, likes: x.likes + (x.liked ? -1 : 1) }));
-    try { const res = await api.likePost(r.id); setR((x) => ({ ...x, liked: res.liked, likes: res.likes })); } catch (e) { setR(initial); toast(errText(e)); }
+    try { const res = await api.likePost(r.id); setR((x) => ({ ...x, liked: res.liked, likes: res.likes })); } catch (e) { setR(prev); toast(errText(e)); }
   };
   const save = () => api.savePost(r.id).then((res) => { setR((x) => ({ ...x, saved: res.saved })); toast(res.saved ? t('savedToast') : t('removedSaved')); }).catch((e) => toast(errText(e)));
   const del = async () => { if (confirm(t('deleteReel'))) { try { await api.deletePost(r.id); onDeleted(r.id); bump(); } catch (e) { toast(errText(e)); } } };

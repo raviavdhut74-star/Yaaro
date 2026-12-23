@@ -74,6 +74,25 @@ export default function ChatScreen({ peer }) {
     };
   }, [socket, peer.id, chatId, upsert, api, me.id]);
 
+  // socket पुन्हा जोडल्यावर: presence आणि चुकलेले मेसेज
+  useEffect(() => {
+    if (!socket) return undefined;
+    const again = () => {
+      socket.emit('presence:watch', { userId: peer.id }, (r) => r && !r.error && setPres(r));
+      api.messages(peer.id).then((r) => { setMsgs(r.messages); setPeerRead(r.peerLastRead); api.markRead(peer.id).catch(() => {}); }).catch(() => {});
+    };
+    socket.on('connect', again);
+    return () => socket.off('connect', again);
+  }, [socket, api, peer.id]);
+
+  // chat सोडल्यावर mic बंद, अर्धवट recording पाठवू नका
+  useEffect(() => () => {
+    const rec = recorder.current;
+    if (rec && rec.state !== 'inactive') { rec.onstop = null; rec.stop(); rec.stream.getTracks().forEach((x) => x.stop()); }
+    clearTimeout(typingTimer.current);
+    if (typingSent.current && socket) socket.emit('typing', { to: peer.id, typing: false });
+  }, [socket, peer.id]);
+
   useEffect(() => { if (box.current) box.current.scrollTop = box.current.scrollHeight; }, [msgs && msgs.length]);
 
   /* sending */
@@ -147,10 +166,10 @@ export default function ChatScreen({ peer }) {
     const mine = m.from === me.id;
     const items = [
       [t('mReply'), () => setReplyTo(m)],
-      [t('mCopy'), () => navigator.clipboard && navigator.clipboard.writeText(m.text || m.url || '').then(() => toast(t('copied')))],
-      [t('mForward'), () => nav.openForward({ type: m.type === 'snap' ? 'text' : m.type, text: m.text, url: m.url, fileName: m.fileName })],
+      m.type !== 'snap' && [t('mCopy'), () => navigator.clipboard && navigator.clipboard.writeText(m.text || m.url || '').then(() => toast(t('copied')))],
+      m.type !== 'snap' && [t('mForward'), () => nav.openForward({ type: m.type, text: m.text, url: m.url, fileName: m.fileName })],
       [m.pinned ? t('mUnpin') : t('mPin'), () => api.pinMessage(m.id, !m.pinned).then((r) => upsert(r.message)).catch((e) => toast(errText(e)))],
-    ];
+    ].filter(Boolean);
     if (mine && m.type === 'text') items.push([t('mEdit'), () => { setEditing(m); setText(m.text); }]);
     if (mine) items.push([t('mDelete'), () => confirm(t('confirmDelete')) && api.deleteMessage(m.id).then(() => setMsgs((l) => l.filter((x) => x.id !== m.id))).catch((e) => toast(errText(e)))]);
     setMenu(items);

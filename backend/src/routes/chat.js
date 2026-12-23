@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { q } from '../db/mysql.js';
 import { col } from '../db/mongo.js';
 import { wrap, bad, notFound, forbidden, HttpError } from '../lib/http.js';
-import { validMediaUrl } from '../lib/files.js';
+import { validMediaUrl, releaseUploads } from '../lib/files.js';
 import { requireAuth } from '../lib/auth.js';
 import { uid, chatOf, pubUser, canChat, hiddenIds } from '../lib/helpers.js';
 import { emitTo, isOnline } from '../lib/realtime.js';
@@ -176,14 +176,16 @@ r.delete('/messages/:id', wrap(async (req, res) => {
   const m = await ownedMessage(req.params.id, req.me, { senderOnly: true, needChat: false });
   await col.messages.deleteOne({ _id: m._id });
   push(m, 'message:delete', { id: m._id });
+  releaseUploads([m.url]);
   res.json({ ok: true });
 }));
 
 // delete everything I sent in this chat ("Delete my messages")
 r.delete('/chats/:peer/mine', wrap(async (req, res) => {
   const chatId = chatOf(req.me, req.params.peer);
-  const mine = await col.messages.find({ chatId, from: req.me }, { projection: { _id: 1 } }).toArray();
+  const mine = await col.messages.find({ chatId, from: req.me }, { projection: { _id: 1, url: 1 } }).toArray();
   await col.messages.deleteMany({ chatId, from: req.me });
+  releaseUploads(mine.map((m) => m.url));
   mine.forEach((m) => { emitTo(req.me, 'message:delete', { id: m._id, chatId }); emitTo(req.params.peer, 'message:delete', { id: m._id, chatId }); });
   res.json({ deleted: mine.length });
 }));

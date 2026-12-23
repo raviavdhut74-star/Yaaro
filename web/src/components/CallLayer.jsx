@@ -105,6 +105,8 @@ export function CallProvider({ children }) {
       await p.setLocalDescription(offer);
       socket.emit('call:invite', { to: peer.id, video, offer: { type: offer.type, sdp: offer.sdp } }, (res) => {
         if (!res || res.error) { toast(res && res.error === 'busy' ? t('callBusy') : t('failed')); cleanup(); return; }
+        // उत्तर येण्याआधीच फोन ठेवला असेल तर समोरची रिंग थांबवा
+        if (!callRef.current) { socket.emit('call:end', { callId: res.callId }); return; }
         setCall((c) => c && { ...c, id: res.callId });
         callRef.current = { ...callRef.current, id: res.callId };
         sentIce.current.forEach((c) => socket.emit('call:ice', { callId: res.callId, candidate: c }));

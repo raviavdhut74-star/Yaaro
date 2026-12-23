@@ -25,8 +25,8 @@ export default function Chats() {
   useEffect(() => { load(); }, [load, ver]);
   useEffect(() => {
     if (!socket) return undefined;
-    socket.on('message:new', load); socket.on('message:delete', load);
-    return () => { socket.off('message:new', load); socket.off('message:delete', load); };
+    socket.on('message:new', load); socket.on('message:delete', load); socket.on('connect', load);
+    return () => { socket.off('message:new', load); socket.off('message:delete', load); socket.off('connect', load); };
   }, [socket, load]);
 
   const q = term.trim().toLowerCase().replace(/^@/, '');
