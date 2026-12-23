@@ -260,3 +260,25 @@ body.royal .loginTitle, body.royal .logoT { font-family: "Cinzel", "Noto Sans De
 .loginLogo { object-fit: contain; }
 body.royal .loginLogo { width: 112px; height: 102px; box-shadow: none; border-radius: 0; }
 body.royal .loginCard input:focus { border-color: #00f0ff; box-shadow: 0 0 14px rgba(0,240,255,.25); }
+
+/* brand: आतल्या सगळ्या screens */
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand img { width: 40px; height: 37px; }
+.splash img { width: 130px; border-radius: 0; box-shadow: none; }
+body.royal.dark .app, body.royal.dark .overlay:not(.viewer):not(.reels):not(.callOverlay) {
+  background: radial-gradient(circle at 50% 0, rgba(0,240,255,.11), transparent 45%),
+    repeating-linear-gradient(45deg, rgba(245,184,46,.045) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(-45deg, rgba(0,240,255,.04) 0 1px, transparent 1px 34px), var(--bg); }
+body.royal .header { border-bottom: 1px solid rgba(245,184,46,.45); }
+body.royal .ib { border-radius: 12px; border-color: rgba(245,184,46,.45); color: #f5b82e; }
+body.royal .htitle, body.royal .ctitle, body.royal .sheetTitle { color: #f5b82e; }
+body.royal .post { background: var(--card); border: 1px solid var(--line); border-radius: 16px; margin: 12px 10px; overflow: hidden; }
+body.royal .uRow, body.royal .row2 { background: var(--card); border: 1px solid var(--line); border-radius: 14px; margin: 8px 10px; }
+body.royal #nav { border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.6), inset 0 0 0 1px rgba(245,184,46,.5); }
+body.royal #nav button i { border-radius: 10px; }
+body.royal .pBtns button { border: 1px solid var(--line); }
+body.royal .sheet { border-top: 1px solid rgba(245,184,46,.55); }
+body.royal .themeOpt { background: var(--card); }
+body.royal .badge, body.royal .message.my { color: #05080f; }
+body.royal .message.my :is(.time, a, .quote) { color: #05080f; }
+.igHead .hactions { margin-left: auto; }

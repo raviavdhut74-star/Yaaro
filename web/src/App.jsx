@@ -79,7 +79,7 @@ function Root() {
     if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
   }, []);
 
-  if (booting) return <div className="splash"><img src="/icon-192.png" alt="" /></div>;
+  if (booting) return <div className="splash"><img src="/logo.svg" alt="" /></div>;
   if (!token || !me || new URLSearchParams(location.search).has('reset')) return <Login />;
   return (
     <NavProvider>

@@ -23,6 +23,7 @@ export const THEMES = {
 };
 
 export function AppProvider({ children }) {
+  useState(() => { if (!ls.get('yaaro_brand')) { ls.set('yaaro_brand', '1'); ls.set('yaaro_theme', 'royal'); ls.set('yaaro_dark', '1'); } });
   /* ---------- language ---------- */
   const [lang, setLangState] = useState(() => {
     const saved = ls.get('yaaro_lang');
