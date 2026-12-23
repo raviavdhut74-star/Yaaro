@@ -307,3 +307,33 @@ body.royal #nav button.on i { border-bottom: 2px solid #00e5ff; border-radius: 0
 body.royal #nav button:nth-child(3) i { width: 56px; height: 56px; margin-top: -30px; color: #05080f; background: var(--out); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 body.royal .uRow, body.royal .row2 { border-radius: 4px 18px; }
 body.royal .pBtns button { border-radius: 4px 14px; }
+
+/* menu: गट केलेल्या ओळी */
+.mGroup { margin: 0 12px 10px; border: 1px solid var(--line); border-radius: 4px 18px; overflow: hidden; background: var(--card); }
+.mRow { display: flex; align-items: center; gap: 12px; padding: 11px 14px; font-size: 15px; }
+.mRow + .mRow { border-top: 1px solid var(--line); }
+.mIc { flex: none; width: 34px; height: 34px; display: flex; align-items: center; color: var(--accent); background: var(--chip); clip-path: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%); }
+.mGo { color: var(--muted); font-size: 20px; }
+.mRow.danger, .mRow.danger .mIc { color: #ff5d6c; }
+
+/* profile: सदस्य कार्ड */
+body.royal .pCard { margin: 12px; padding: 4px 0 2px; position: relative; background: linear-gradient(160deg, rgba(245,184,46,.16), var(--card) 45%, rgba(0,229,255,.08));
+  border: 1px solid rgba(245,184,46,.45); border-radius: 6px 28px; text-align: center; }
+body.royal .pCard .pTop { flex-direction: column; gap: 14px; padding: 18px 12px 8px; }
+body.royal .pCard .avatar.ring { width: 118px !important; height: 128px !important; background: linear-gradient(135deg, #fef08a, #f5b82e, #00e5ff); }
+body.royal .pCard .pStats { width: 100%; flex: none; order: 2; border-top: 1px solid var(--line); padding-top: 12px; }
+body.royal .pCard .pStats > div { flex: 1; }
+body.royal .pCard .pStats > div + div { border-left: 1px solid var(--line); }
+body.royal .pCard .pStats b { font: 800 24px "Cinzel", serif; color: #f5b82e; }
+body.royal .pCard .pInfo { font-size: 15px; }
+body.royal .pCard .pInfo > b { font-size: 20px; }
+body.royal .pCard .pBtns button:first-child { background: var(--out); color: #05080f; }
+body.royal .pCard { display: flex; flex-direction: column; }
+body.royal .pCard .pTop { display: contents; }
+body.royal .pCard .avatar.ring { align-self: center; margin: 16px 0 10px; }
+body.royal .pCard .pStats { order: 1; width: auto; margin: 0 12px 12px; }
+body.royal .pCard .pBtns { order: 2; }
+/* profile फोटो: कमी कापलेला षटकोन, चेहरा वर */
+body.royal .pCard { --hex: polygon(50% 0, 100% 13%, 100% 87%, 50% 100%, 0 87%, 0 13%); }
+body.royal .pCard .avatar.ring { width: 140px !important; height: 162px !important; cursor: pointer; }
+body.royal .pCard .avatar img { object-position: center top; }
