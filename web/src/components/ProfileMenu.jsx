@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useApp, THEMES } from '../store.jsx';
 import { useNav } from '../nav.jsx';
 import { ActionSheet, Sheet } from './ui.jsx';
+import Icon from './Icon.jsx';
 import { LANGUAGES } from '../shared/i18n/index.js';
 
 /** The ☰ menu on my profile: account, privacy, appearance, language, logout. */
@@ -96,11 +97,23 @@ export default function ProfileMenu({ onClose }) {
     [t('menuLogout'), () => confirm(t('logoutConfirm')) && logout()],
   ];
 
+  // items च्या क्रमाने icons आणि गट
+  const icons = ['edit', 'globe', 'palette', 'moon', 'phone', 'bell', 'user', 'lock', 'image', 'heart', 'mute', 'bookmark', 'clock', 'ban', 'download', 'pause', 'trash', 'logout'];
+  const groups = [[0, 5], [5, 11], [11, 15], [15, 18]];
+
   return (
     <Sheet onClose={onClose}>
       <div className="menuList">
-        {items.map(([label, fn, keepOpen], i) => (
-          <button key={i} className="sheetBtn" onClick={() => { if (!keepOpen) onClose(); fn(); }}>{label}</button>
+        {groups.map(([from, to]) => (
+          <div className="mGroup" key={from}>
+            {items.slice(from, to).map(([label, fn, keepOpen], k) => (
+              <button key={from + k} className={'sheetBtn mRow' + (from + k === 16 ? ' danger' : '')} onClick={() => { if (!keepOpen) onClose(); fn(); }}>
+                <span className="mIc"><Icon name={icons[from + k]} size={18} /></span>
+                <span className="grow">{label.replace(/^[^\p{L}\p{N}]+/u, '')}</span>
+                <span className="mGo">›</span>
+              </button>
+            ))}
+          </div>
         ))}
       </div>
     </Sheet>

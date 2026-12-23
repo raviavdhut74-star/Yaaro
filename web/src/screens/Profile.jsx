@@ -108,6 +108,7 @@ export default function Profile({ userId }) {
         {mine && <button className="ib" onClick={() => setMenuOpen(true)}><Icon name="menu" /></button>}
       </div>
       <div className="scroll">
+        <div className="pCard">
         <div className="pTop">
           <Avatar user={u} size={86} ring />
           <div className="pStats">
@@ -124,6 +125,7 @@ export default function Profile({ userId }) {
           {canMsg && <button onClick={() => nav.openChat(u)}>{t('message')}</button>}
           {!mine && <button onClick={toggleBlock}>{data.relation.blocked ? t('unblock') : t('block')}</button>}
           {!mine && <button onClick={() => { openMore(); }}>⋯</button>}
+        </div>
         </div>
         {nav.editProfile && mine && (
           <div className="profForm">
