@@ -282,3 +282,28 @@ body.royal .themeOpt { background: var(--card); }
 body.royal .badge, body.royal .message.my { color: #05080f; }
 body.royal .message.my :is(.time, a, .quote) { color: #05080f; }
 .igHead .hactions { margin-left: auto; }
+
+/* यारोची स्वतःची ओळख: षटकोन आणि हिरा */
+body.royal { --hex: polygon(50% 0, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
+  --cut: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px); }
+body.royal .avatar, body.royal .avatar img, body.royal .sCircle { border-radius: 0; clip-path: var(--hex); }
+body.royal .avatar.ring { box-shadow: none; padding: 3px; }
+body.royal .sCircle { width: 62px; height: 68px; }
+body.royal .sCircle.add { border: 0; background: rgba(245,184,46,.16); }
+body.royal .sCircle.sRing { background: linear-gradient(135deg, #fef08a, #f5b82e, #00e5ff); padding: 3px; }
+body.royal .sCircle.sRing.seen { background: var(--line); }
+body.royal .sCircle .avatar { width: 100% !important; height: 100% !important; border: 0; }
+body.royal .post { border-radius: 0; clip-path: var(--cut); border: 0; border-left: 3px solid #f5b82e; padding-bottom: 2px; }
+body.royal .pMedia { width: calc(100% - 16px); margin: 0 8px; clip-path: var(--cut); }
+body.royal .pAct { gap: 6px; padding: 10px 8px; }
+body.royal .pAct button, body.royal .pAct .btnlike { background: var(--chip); border-radius: 4px 12px; padding: 7px 10px; }
+body.royal .pAct .liked { background: rgba(245,184,46,.22); color: #f5b82e; }
+body.royal .pGrid { gap: 6px; padding: 6px; }
+body.royal .pGrid > * { clip-path: var(--cut); }
+body.royal #nav { bottom: 0; width: min(680px, 100%); border-radius: 0; align-items: flex-end; padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -1px 0 rgba(245,184,46,.55), 0 -12px 30px rgba(0,0,0,.6); }
+body.royal #nav button i, body.royal #nav button.on i { background: none; box-shadow: none; }
+body.royal #nav button.on, body.royal #nav button.on i { color: #f5b82e; }
+body.royal #nav button.on i { border-bottom: 2px solid #00e5ff; border-radius: 0; }
+body.royal #nav button:nth-child(3) i { width: 56px; height: 56px; margin-top: -30px; color: #05080f; background: var(--out); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+body.royal .uRow, body.royal .row2 { border-radius: 4px 18px; }
+body.royal .pBtns button { border-radius: 4px 14px; }
