@@ -14,6 +14,7 @@ const ls = {
 };
 
 export const THEMES = {
+  royal: { n: 'Royal Gold', a: '#f5b82e', b: '#00d5e6' },
   neon: { n: 'Neon', a: '#ff5f7e', b: '#6f5bff' },
   mint: { n: 'Mint', a: '#19d3a2', b: '#1e9bff' },
   amber: { n: 'Amber', a: '#ffb02e', b: '#ff4f3c' },
@@ -22,6 +23,7 @@ export const THEMES = {
 };
 
 export function AppProvider({ children }) {
+  useState(() => { if (!ls.get('yaaro_brand')) { ls.set('yaaro_brand', '1'); ls.set('yaaro_theme', 'royal'); ls.set('yaaro_dark', '1'); } });
   /* ---------- language ---------- */
   const [lang, setLangState] = useState(() => {
     const saved = ls.get('yaaro_lang');
@@ -32,15 +34,16 @@ export function AppProvider({ children }) {
   useEffect(() => { document.documentElement.lang = lang; document.title = t('appName') + ' · ' + (lang === 'en' ? 'यारो' : 'Yaaro'); }, [lang, t]);
 
   /* ---------- theme ---------- */
-  const [themeKey, setThemeKeyState] = useState(() => (THEMES[ls.get('yaaro_theme')] ? ls.get('yaaro_theme') : 'neon'));
-  const [dark, setDarkState] = useState(() => ls.get('yaaro_dark') === '1');
+  const [themeKey, setThemeKeyState] = useState(() => (THEMES[ls.get('yaaro_theme')] ? ls.get('yaaro_theme') : 'royal'));
+  const [dark, setDarkState] = useState(() => ls.get('yaaro_dark') !== '0');
   useEffect(() => {
     const th = THEMES[themeKey];
     document.body.style.setProperty('--c1', th.a);
     document.body.style.setProperty('--c2', th.b);
     document.body.classList.toggle('dark', dark);
+    document.body.classList.toggle('royal', themeKey === 'royal');
     const m = document.querySelector('meta[name="theme-color"]');
-    if (m) m.setAttribute('content', dark ? '#0c0720' : '#f4f1ff');
+    if (m) m.setAttribute('content', dark ? (themeKey === 'royal' ? '#05080f' : '#0c0720') : '#f4f1ff');
   }, [themeKey, dark]);
   const setThemeKey = (k) => { setThemeKeyState(k); ls.set('yaaro_theme', k); };
   const toggleDark = () => setDarkState((d) => { ls.set('yaaro_dark', d ? '0' : '1'); return !d; });
@@ -81,6 +84,9 @@ export function AppProvider({ children }) {
     return () => { alive = false; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [token]);
+
+  // logout: आधीच्या खात्याचा डेटा पुढच्याला दिसू नये
+  useEffect(() => { if (!token) { setUsers({}); setFollows([]); setBlocks([]); setRel({ close: [], muted: [], restricted: [] }); setRequests([]); setNotifs([]); } }, [token]);
 
   /* ---------- toast + errors ---------- */
   const [toastMsg, setToastMsg] = useState(null);

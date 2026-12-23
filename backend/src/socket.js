@@ -66,9 +66,11 @@ export function attachSocket(httpServer) {
       try {
         if (!to || !offer || !(await canChat(me, to))) return ack({ error: 'cannot_chat' });
         if (userCall(me) || userCall(to)) return ack({ error: 'busy' });
-        const [u] = await q('SELECT name FROM users WHERE id = ?', [me]);
-        const c = { id: uid(), from: me, to, video: !!video, offer, name: u ? u.name : '', state: 'ringing' };
+        // await आधीच call राखून ठेवा, नाहीतर एकाच वेळचे दोन invites पास होतात
+        const c = { id: uid(), from: me, to, video: !!video, offer, name: '', state: 'ringing' };
         calls.set(c.id, c);
+        const [u] = await q('SELECT name FROM users WHERE id = ?', [me]).catch((e) => { calls.delete(c.id); throw e; });
+        c.name = u ? u.name : '';
         await col.calls.insertOne({ _id: c.id, from: me, to, video: !!video, status: 'ringing', createdAt: new Date() });
         c.timer = setTimeout(() => { if (calls.get(c.id) && c.state === 'ringing') finishCall(c, 'missed', 'missed'); }, RING_MS);
         emitTo(to, 'call:incoming', { callId: c.id, from: me, name: c.name, video: c.video, offer });

@@ -113,7 +113,7 @@ export default function Home() {
   return (
     <div className="screen" id="home">
       <div className="header igHead">
-        <div className="logoT">{t('appName')}</div>
+        <div className="logoT brand"><img src="/logo.svg" alt="" />{t('appName')}</div>
         <div className="hactions">
           <button className={'ib' + (unread ? ' dot' : '')} onClick={() => nav.openHub('activity')} aria-label="activity"><Icon name="bell" /></button>
           <button className="ib" onClick={() => nav.goTab('chats')} aria-label="chats"><Icon name="send" /></button>

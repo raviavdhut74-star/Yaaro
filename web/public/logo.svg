@@ -1,12 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff5f7e"/><stop offset="1" stop-color="#6f5bff"/></linearGradient>
-    <radialGradient id="glow" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-  </defs>
-  <rect width="512" height="512" fill="url(#g)"/>
-  <rect width="512" height="512" fill="url(#glow)"/>
-  <!-- a moment: aperture ring + spark -->
-  <circle cx="256" cy="256" r="132" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-dasharray="560 270" transform="rotate(-62 256 256)"/>
-  <circle cx="256" cy="256" r="52" fill="#fff"/>
-  <path d="M402 104l9 25 25 9-25 9-9 25-9-25-25-9 25-9z" fill="#fff"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 110" fill="none">
+            <defs>
+              <linearGradient id="royalGold3D" x1="20" y1="10" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="40%" stop-color="#F5B82E"/>
+                <stop offset="75%" stop-color="#B45309"/>
+                <stop offset="100%" stop-color="#FDE047"/>
+              </linearGradient>
+              <linearGradient id="wingGoldGrad" x1="0" y1="20" x2="120" y2="80" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="55%" stop-color="#F5B82E"/>
+                <stop offset="100%" stop-color="#92400E"/>
+              </linearGradient>
+              <linearGradient id="cyanEdge" x1="0" y1="0" x2="120" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00F0FF"/>
+                <stop offset="100%" stop-color="#0284C7"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Outer Left & Right Stylized Cyber Phoenix Wings (Gold + Electric Cyan Tips) -->
+            <!-- Left Wing Feathers -->
+            <path d="M36 44 L8 22 L18 42 L4 38 L22 55 L10 56 L32 68 Z" fill="url(#wingGoldGrad)" stroke="#00F0FF" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M35 48 L15 33 L24 47 L13 46 L29 60 Z" fill="#05080F" fill-opacity="0.55"/>
+            <!-- Right Wing Feathers -->
+            <path d="M84 44 L112 22 L102 42 L116 38 L98 55 L110 56 L88 68 Z" fill="url(#wingGoldGrad)" stroke="#00F0FF" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="M85 48 L105 33 L96 47 L107 46 L91 60 Z" fill="#05080F" fill-opacity="0.55"/>
+
+            <!-- Central Diamond-Shield Crest -->
+            <polygon points="60,12 92,38 60,98 28,38" fill="#070C18" stroke="url(#royalGold3D)" stroke-width="2.5"/>
+            <!-- Inner Cyan Geometric Facet Grid -->
+            <polygon points="60,18 85,39 60,90 35,39" fill="none" stroke="#00F0FF" stroke-width="1.2" stroke-opacity="0.85"/>
+            <line x1="60" y1="18" x2="60" y2="90" stroke="#00F0FF" stroke-width="0.9" stroke-opacity="0.5"/>
+            <line x1="35" y1="39" x2="85" y2="39" stroke="#00F0FF" stroke-width="0.9" stroke-opacity="0.5"/>
+            <line x1="46" y1="28" x2="74" y2="58" stroke="#00F0FF" stroke-width="0.8" stroke-opacity="0.4"/>
+            <line x1="74" y1="28" x2="46" y2="58" stroke="#00F0FF" stroke-width="0.8" stroke-opacity="0.4"/>
+
+            <!-- 3D Metallic Gold Upward Arrow Fused with Sharp 'Y' Monogram -->
+            <!-- Upward Arrowhead at Crown -->
+            <polygon points="60,6 70,22 64,22 64,36 56,36 56,22 50,22" fill="url(#royalGold3D)" stroke="#05080F" stroke-width="1"/>
+            <!-- Sharp 'Y' Upper Arms & Vertical Spear Shaft -->
+            <path d="M40 27 L52 27 L60 44 L68 27 L80 27 L65 54 L65 86 L55 86 L55 54 Z" fill="url(#royalGold3D)" stroke="#05080F" stroke-width="1.3" stroke-linejoin="round"/>
+            <!-- Crisp Gold Highlight Bevel -->
+            <path d="M60 9 L60 83" stroke="#FEF08A" stroke-width="1.2" stroke-opacity="0.85"/>
+          </svg>

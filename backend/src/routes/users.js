@@ -78,7 +78,7 @@ r.get('/users', wrap(async (req, res) => {
   const term = String(req.query.q || '').trim().toLowerCase().replace(/^@/, '');
   let rows;
   if (term) {
-    const like = '%' + term.replace(/[%_]/g, '') + '%';
+    const like = '%' + term.replace(/[\\%_]/g, '\\$&') + '%'; // username मधला _ टिकवा
     rows = await q('SELECT * FROM users WHERE deactivated = 0 AND (LOWER(name) LIKE ? OR username LIKE ?) LIMIT 50', [like, like]);
   } else {
     rows = await q('SELECT * FROM users WHERE deactivated = 0 ORDER BY name LIMIT 200');

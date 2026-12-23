@@ -14,7 +14,7 @@ export function LanguageChips() {
 }
 
 export default function Login() {
-  const { t, api, signIn, errText, lang } = useApp();
+  const { t, api, signIn, logout, errText, lang } = useApp();
   const resetToken = new URLSearchParams(location.search).get('reset');
   const [reg, setReg] = useState(false);
   const [id, setId] = useState('');
@@ -36,6 +36,7 @@ export default function Login() {
     try {
       if (resetting) {
         await api.reset(resetToken, pw);
+        logout(); // जुना token आता चालत नाही
         history.replaceState(null, '', location.pathname);
         setResetting(false); setPw(''); say(t('resetDone'), true);
       } else if (reg) {
@@ -60,7 +61,7 @@ export default function Login() {
   return (
     <div className="loginWrap">
       <form className="loginCard" onSubmit={submit}>
-        <img className="loginLogo" src="/icon-192.png" alt="" />
+        <img className="loginLogo" src="/logo.svg" alt="" />
         <div className="loginTitle">{t('appName')}</div>
         <div className="loginTag">{t('tagline')}</div>
         <LanguageChips />
